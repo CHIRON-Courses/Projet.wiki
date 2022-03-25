@@ -1,4 +1,4 @@
-# Projet part II
+# Routing
 
 Maintenant que le projet est bien avancé avec l'affichage de plusieurs pages distinctes. Nous allons implémenter un
 `router` afin de gérer de manière plus efficace le projet.
@@ -44,10 +44,54 @@ Et nous allons commencer par revoir la structure du projet.
 Comme vous le constatez il n'est pas possible par défaut d'obtenir des url personnalisées. Ainsi vous exposez le nom de
 vos scripts et êtes limités pour fournir des url user friendly ce qui est une mauvaise pratique.
 
-> Que vous utilisiez l'une ou l'autre des exécutions il nous faut activer la réécriture d'URL, c'est à dire le fait de
+> Que vous utilisiez l'une ou l'autre des exécutions il nous faut activer la réécriture d'URL, c'est-à-dire le fait de
 > pouvoir avoir l'url [http://localhost/user/2](http://localhost/user/2) et qu'on ne tombe pas sur une page objet non
 > trouvé. En PHP toutes les url doivent exécuter votre script principal, votre index.php situé à la racine de votre
 > dossier public. C'est le point d'entré de votre programme.
+
+----------
+
+## [Composer](https://getcomposer.org/)
+
+### Composer init
+
+La commande `init` permet d'initialiser un projet en créant le `composer.json` de manière interactive. Une série de
+questions seront posées dans le terminal avec, pour certains d'entre eux, une valeur par défaut proposée.
+
+### Composer require
+
+La commande `require` permet d'ajouter de nouveaux packages au `composer.json`.
+
+#### L'option --dev
+
+Si un package n'est utile que pendant la phase de développement du projet, alors l'option `--dev` doit être utilisé.
+Ainsi, lorsque le projet passera en production, cela permettra d'omettre les packages non-nécessaires.
+
+### Composer dump-autoload
+
+Si vous avez besoin de mettre à jour l'`autoloader`, parce que vous avez rajouté un nouveau chemin dans le
+`composer.json` suites à la création de nouvelles classes dans un dossier spécifique, alors vous pouvez utiliser
+la commande `dump-autoload` ou `dumpautoload`.
+
+### Composer install
+
+La bonne pratique demande à ne pas versionner le dossier `vendor` par un `VCS`. Dès lors, lorsque qu'une personne ou
+vous souhaitez récupérer le projet pour continuer son développement, le dossier `vendor` sera manquant. La commande
+`install` ira lire le fichier `composer.json` et installer les dépendances requises dans le dossier `vendor`.
+
+#### L'option -no-dev
+
+Dans le cas d'une mise en production du projet, il est important de ne pas installer les dépendances qui étaient utiles
+lors de son développement. Pour cela, l'option `-no-dev` spécifiera à composer de ne pas lire la partie `require-dev` du
+`composer.json`.
+
+----------
+
+## Front controller
+
+**Front controller** est un motif d'architecture logicielle qui est lié à la conception d'applications web. C'est un
+contrôleur qui gère toutes les requêtes HTTP d'un site web, qui est une structure utile pour les développeurs
+d'applications web pour obtenir une flexibilité et une réutilisation sans redondance de code.
 
 ----------
 
@@ -77,44 +121,3 @@ Ce fichier donne les directives suivantes :
 - Active le write engine.
 - Permet que les fichiers présents sur disque soit délivrés.
 - Réécrit toutes les url vers le fichier index.php en lui passant les paramètres d'url s'ils sont présents.
-
-----------
-
-### [Fonctions de bufferisation de sortie](https://www.php.net/manual/fr/ref.outcontrol.php)
-
-Les fonctions de bufferisation de sortie vont permettre debufferiser (mettre en mémoire tampon) tout élément de sortie
-qui serai envoyé au client jusqu'à ce qu'on `flush` ce qui a été mis en tampon.
-
-#### [ob_start](https://www.php.net/manual/fr/function.ob-start.php)
-
-La fonction `ob_start()` enclenche la temporisation de sortie.
-
-```php
-ob_start();
-
-echo "Ce texte a été mis en mémoire tampon";
-```
-
-#### [ob_end_flush](https://www.php.net/manual/fr/function.ob-end-flush.php)
-
-La fonction `ob_end_flush` envoie les données du tampon de sortie et éteint la temporisation de sortie.
-
-```php
-ob_start();
-
-echo "Le texte qui s'affiche à présent a été mis en mémoire tampon";
-
-ob_end_flush();
-```
-
-#### [ob_end_clean](https://www.php.net/manual/fr/function.ob-end-clean.php)
-
-La fonction `ob_end_clean` détruit les données du tampon de sortie et éteint la temporisation de sortie
-
-```php
-ob_start();
-
-echo "Ce texte ne s'affiche jamais car il a été supprimé de la mémoire tampon";
-
-ob_end_clean();
-```
