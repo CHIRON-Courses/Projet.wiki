@@ -9,8 +9,8 @@ fonctionnels.
 > De la même manière que sont les Mini-TPs pour les chapitres, ce **Projet fil rouge** viendra confirmer les
 > connaissances abordées de l'intégralité d'un cours dans un projet concret.
 
-Donc, nous allons développer un projet que vous pourrez continuer à faire évoluer par la suite, au fur et à mesure de
-votre apprentissage du langage PHP.
+De ce fait, nous allons développer un projet que vous pourrez continuer à faire évoluer par la suite, au fur et à mesure
+de votre apprentissage du langage PHP.
 
 Pour cela, nous serons amenés à utiliser plusieurs outils :
 
